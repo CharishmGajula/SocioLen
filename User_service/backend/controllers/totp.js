@@ -3,10 +3,17 @@ import { authenticator } from "otplib";
 import QRCode from "qrcode";
 import findEmail from "../adapter/mongodbAdapter.js";
 import { signAccessToken,signRefreshToken } from "../lib/jwt.js";
+import { setUpTotpSchema } from "../middlewares/validations.js";
+import { VerifyTotpSchema } from "../middlewares/validations.js";
 
 
 export async function setupTotp(req, res, next) {
   try {
+
+
+    const parsed = setUpTotpSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "email is required" });
+
     const { email } = req.body;
     if (!email) {
       return res.status(400).json({ err: "Email is required" });
@@ -40,6 +47,10 @@ export async function setupTotp(req, res, next) {
 
 export async function verifyTotp(req, res, next) {
   try {
+
+    const parsed = VerifyTotpSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "email is required" });
+
     const { email, code } = req.body;
     if (!email || !code) return res.status(400).json({ err: "email and code required" });
 
@@ -73,6 +84,10 @@ export async function verifyTotp(req, res, next) {
 
 export async function loginTotp(req, res, next) {
   try {
+
+    const parsed = VerifyTotpSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "email and code required" });
+
     const { email, code } = req.body;
     if (!email || !code) return res.status(400).json({ err: "email and code required" });
     const normEmail = String(email).toLowerCase().trim();

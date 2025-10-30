@@ -16,7 +16,7 @@ export async function requireAuth(req, res, next) {
     req.user = {
       id: user._id,
       email: user.email,
-      role: user.role,
+      role: user.role, 
     };
     next();
   } catch (err) {

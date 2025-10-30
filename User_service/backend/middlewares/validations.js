@@ -28,7 +28,24 @@ export const loginSchema=zod.object({
     password:zod.string(),
 });
 
-export const loginTotpSchema=zod.object({
+export const RefreshSchema = zod.object({ 
+    refreshToken: zod
+    .string()
+    .min(1) 
+});
 
+
+export const setUpTotpSchema=zod.object({
+    email:zod
+        .string()
+        .email("email format is not satisfied"),
+});
+
+export const VerifyTotpSchema=zod.object({
+    email:zod
+    .string()
+    .email("Email does not exists"),
+    code:zod
+    .string()
+    .min(6)
 })
-

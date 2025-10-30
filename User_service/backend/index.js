@@ -1,6 +1,8 @@
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
+// import http from "http";
+// import { Server } from "socket.io";
 import globalError from "./middlewares/middleware.globalError.js";
 import logger from "./middlewares/logger.js";
 import router from "./routes/userRoutes.js";
@@ -15,6 +17,17 @@ const app=express();
 app.use(express.json());
 app.use(logger);
 app.use(cors());
+
+// const server=http.createServer(app);
+// export const io=new Server(server,
+//     {
+//         cors:
+//         {
+//             origin:[ "http://localhost:5173"],
+//             credentials:true,
+//         }
+//     }
+// )
 
 connectDb();
 app.use("/v1/user",router);

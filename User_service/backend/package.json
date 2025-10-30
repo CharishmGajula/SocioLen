@@ -7,7 +7,10 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "cross-env NODE_ENV=test NODE_OPTIONS=--experimental-vm-modules jest --runInBand --silent",
+    "test:watch": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --watch",
+    "test:unit": "cross-env NODE_ENV=test NODE_OPTIONS=--experimental-vm-modules jest __tests__/unit --runInBand --silent",
+    "test:api": "cross-env NODE_ENV=test NODE_OPTIONS=--experimental-vm-modules jest __tests__/api --runInBand"
   },
   "dependencies": {
     "amqplib": "^0.10.9",
@@ -23,5 +26,11 @@
     "qrcode": "^1.5.4",
     "socket.io": "^4.8.1",
     "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "cross-env": "^10.1.0",
+    "jest": "^30.2.0",
+    "supertest": "^7.1.4"
   }
 }
